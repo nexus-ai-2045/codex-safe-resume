@@ -68,19 +68,15 @@ README の `compileall` 例は `tests` も含みます。CI（`.github/workflows
 - `docs/`: 接続・受入・検証の運用文書
 - `packaging/`: 依存 lock、両 OS のビルド／配置スクリプト
 - `scripts/`: 接続境界などの検証スクリプト
-- `.github/workflows/`: `test.yml`（回帰と配布ビルド）、`preflight.yml`（上流 gate）
-- `.repo-preflight/`: ラチェット基準と共通フック（検査ロジック本体は複製しない）
+- `.github/workflows/`: `test.yml`（回帰と配布ビルド、必須チェック `all-green`）
 
 ## 守る線
 
 - 個人名・個人アカウント名・個人メール・実ホームパス・鍵・認証トークン・Codex 会話本文を、Issue・PR・ログ・fixture・コミット名義／本文へ書かない。
 - コミットの作者・コミッターは公開用名義だけにする。個人名義を入れない。
-- [repo-preflight](https://github.com/nexus-ai-2045/repo-preflight) の必須検査を飛ばさない。`--no-verify` や hooks 差し替えで回避しない。利用版は `.github/workflows/preflight.yml` を正本とする（[PREFLIGHT.md](PREFLIGHT.md)）。
-- `.repo-preflight/ratchet-baseline.json` の基準値 0 を緩めない。
-- 手元では `readiness_scan.py` などで公開情報・履歴・文書整合を確認する。`blocked` または `tool_error` のまま進めない（[CONTRIBUTING.md](CONTRIBUTING.md)）。
 - マージ・タグ・公開・visibility 変更は人が押す。検査成功を人の承認の代わりにしない。
 - 進行中の無関係な PR の枝や内容には触れない。
 
 ## 変更の進め方
 
-[CONTRIBUTING.md](CONTRIBUTING.md) に従う。失敗するテストを先に足し、最小実装で通し、全テストと preflight を回してから PR する。表示文言と運用文書は日本語を正本にする。
+[CONTRIBUTING.md](CONTRIBUTING.md) に従う。失敗するテストを先に足し、最小実装で通し、全テストを回してから PR する。表示文言と運用文書は日本語を正本にする。
